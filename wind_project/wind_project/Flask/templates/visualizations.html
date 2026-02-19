@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Visualizations - WindPredict</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      color: #eee;
+    }
+    nav {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    nav .logo { font-size: 1.4rem; font-weight: 700; color: #64b5f6; }
+    nav a { color: #ccc; text-decoration: none; margin-left: 25px; }
+    nav a:hover { color: #64b5f6; }
+
+    .container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+    h1 { font-size: 2rem; color: #64b5f6; margin-bottom: 8px; }
+    p.sub { color: #aaa; margin-bottom: 30px; }
+
+    .plot-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 25px;
+      margin-bottom: 25px;
+    }
+    .plot-card h2 { font-size: 1.1rem; color: #fff; margin-bottom: 15px; }
+    .plot-card img { width: 100%; border-radius: 12px; }
+    .no-img { color: #888; font-size: 0.9rem; padding: 20px; text-align: center; }
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="logo">🌬️ WindPredict</span>
+    <div>
+      <a href="/">Home</a>
+      <a href="/visualizations">Visualizations</a>
+      <a href="/about">About</a>
+    </div>
+  </nav>
+  <div class="container">
+    <h1>📊 Data Visualizations</h1>
+    <p class="sub">Exploratory data analysis and model evaluation charts generated during training.</p>
+
+    <div class="plot-card">
+      <h2>🔍 Exploratory Data Analysis (EDA)</h2>
+      <img src="/static/eda_plots.png" alt="EDA Plots" onerror="this.parentElement.innerHTML='<div class=no-img>⚠️ Run train_model.py first to generate plots.</div>'" />
+    </div>
+
+    <div class="plot-card">
+      <h2>🏆 Model Evaluation & Comparison</h2>
+      <img src="/static/model_evaluation.png" alt="Model Evaluation" onerror="this.parentElement.innerHTML='<div class=no-img>⚠️ Run train_model.py first to generate plots.</div>'" />
+    </div>
+  </div>
+</body>
+</html>

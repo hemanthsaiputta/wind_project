@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About - WindPredict</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      color: #eee;
+    }
+    nav {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    nav .logo { font-size: 1.4rem; font-weight: 700; color: #64b5f6; }
+    nav a { color: #ccc; text-decoration: none; margin-left: 25px; }
+    nav a:hover { color: #64b5f6; }
+
+    .container { max-width: 750px; margin: 40px auto; padding: 0 20px 50px; }
+    h1 { font-size: 2rem; color: #64b5f6; margin-bottom: 8px; }
+
+    .step-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 20px 25px;
+      margin: 15px 0;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .step-num {
+      background: linear-gradient(135deg, #1565c0, #42a5f5);
+      border-radius: 10px;
+      min-width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .step-content h3 { color: #fff; margin-bottom: 5px; }
+    .step-content p { color: #aaa; font-size: 0.9rem; line-height: 1.5; }
+
+    .tech-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .tech-tag {
+      background: rgba(100,181,246,0.12);
+      border: 1px solid rgba(100,181,246,0.3);
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 0.85rem;
+      color: #64b5f6;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="logo">🌬️ WindPredict</span>
+    <div>
+      <a href="/">Home</a>
+      <a href="/visualizations">Visualizations</a>
+      <a href="/about">About</a>
+    </div>
+  </nav>
+  <div class="container">
+    <h1>ℹ️ About This Project</h1>
+    <p style="color:#aaa; margin: 10px 0 25px;">A complete end-to-end ML classification project with a Flask web interface.</p>
+
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h3>Data Collection</h3>
+        <p>Weather dataset with features: Temperature, Humidity, Pressure, Wind Speed, Wind Direction, and Weather Condition. Target: Wind Category.</p>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h3>Data Preprocessing</h3>
+        <p>Null value handling, Label Encoding, One-Hot Encoding for categorical variables, and StandardScaler for feature normalization.</p>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h3>Data Visualization (EDA)</h3>
+        <p>Distribution plots, scatter plots, box plots, and correlation heatmap to understand feature relationships.</p>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h3>Model Building</h3>
+        <p>Trained and compared 4 classifiers: Random Forest, Gradient Boosting, Decision Tree, and Logistic Regression. Best model selected by accuracy.</p>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <h3>Flask Web Application</h3>
+        <p>User enters weather data → server loads saved model → prediction and confidence displayed on result page.</p>
+      </div>
+    </div>
+
+    <h2 style="color:#64b5f6; margin-top:30px; margin-bottom:12px;">🛠️ Technologies Used</h2>
+    <div class="tech-grid">
+      <span class="tech-tag">Python 3</span>
+      <span class="tech-tag">Flask</span>
+      <span class="tech-tag">Scikit-learn</span>
+      <span class="tech-tag">Pandas</span>
+      <span class="tech-tag">NumPy</span>
+      <span class="tech-tag">Matplotlib</span>
+      <span class="tech-tag">Seaborn</span>
+      <span class="tech-tag">Pickle</span>
+      <span class="tech-tag">HTML / CSS</span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+Temperature,Humidity,Pressure,Wind_Speed,Wind_Direction,Weather_Condition,Wind_Category
+25.3,65,1013,12.5,180,Sunny,Moderate
+18.7,80,1008,22.3,270,Cloudy,Strong
+30.1,45,1020,5.2,90,Sunny,Light
+12.4,90,1005,35.1,315,Rainy,Very Strong
+22.8,70,1015,8.7,135,Partly Cloudy,Light
+28.5,55,1018,15.3,225,Sunny,Moderate
+15.2,85,1003,28.9,300,Rainy,Strong
+33.6,40,1022,3.1,45,Sunny,Calm
+20.1,75,1010,19.4,270,Cloudy,Moderate
+10.8,92,1001,42.5,330,Stormy,Very Strong
+26.7,60,1016,11.2,180,Sunny,Moderate
+17.3,82,1007,25.6,260,Cloudy,Strong
+31.4,42,1021,4.8,100,Sunny,Calm
+13.6,88,1004,31.7,320,Rainy,Strong
+23.9,68,1014,9.3,150,Partly Cloudy,Light
+27.2,58,1017,14.1,200,Sunny,Moderate
+16.5,86,1006,27.3,290,Rainy,Strong
+34.8,38,1023,2.5,60,Sunny,Calm
+21.3,72,1011,18.6,265,Cloudy,Moderate
+11.9,91,1002,39.8,340,Stormy,Very Strong
+24.6,63,1014,10.8,175,Sunny,Moderate
+19.2,79,1008,23.1,275,Cloudy,Strong
+29.7,47,1019,6.4,85,Sunny,Light
+14.1,89,1005,33.4,310,Rainy,Strong
+22.3,71,1013,8.1,140,Partly Cloudy,Light

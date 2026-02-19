@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wind Category Predictor</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      color: #eee;
+    }
+    nav {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    nav .logo { font-size: 1.4rem; font-weight: 700; color: #64b5f6; }
+    nav a { color: #ccc; text-decoration: none; margin-left: 25px; font-size: 0.95rem; transition: color 0.2s; }
+    nav a:hover { color: #64b5f6; }
+
+    .hero {
+      text-align: center;
+      padding: 50px 20px 20px;
+    }
+    .hero h1 { font-size: 2.8rem; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .hero h1 span { color: #64b5f6; }
+    .hero p { font-size: 1.1rem; color: #aaa; max-width: 550px; margin: 0 auto; }
+
+    .card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 600px;
+      margin: 30px auto 50px;
+      backdrop-filter: blur(10px);
+    }
+    .card h2 { font-size: 1.3rem; color: #64b5f6; margin-bottom: 25px; text-align: center; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .form-group { display: flex; flex-direction: column; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 0.85rem; color: #aaa; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+    input {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      padding: 12px 15px;
+      color: #fff;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    input:focus { border-color: #64b5f6; background: rgba(100,181,246,0.08); }
+    input::placeholder { color: #666; }
+
+    .hint { font-size: 0.75rem; color: #666; margin-top: 4px; }
+
+    .btn {
+      width: 100%;
+      margin-top: 25px;
+      padding: 15px;
+      background: linear-gradient(135deg, #1565c0, #42a5f5);
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(66,165,245,0.35); }
+
+    .error {
+      background: rgba(231,76,60,0.15);
+      border: 1px solid rgba(231,76,60,0.4);
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: #e74c3c;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+
+    .info-strip {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      padding: 0 20px 40px;
+    }
+    .info-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 18px 24px;
+      text-align: center;
+      min-width: 120px;
+    }
+    .info-card .cat-icon { font-size: 2rem; }
+    .info-card .cat-name { font-size: 0.85rem; color: #aaa; margin-top: 6px; }
+    .info-card .cat-speed { font-size: 0.75rem; color: #666; }
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="logo">🌬️ WindPredict</span>
+    <div>
+      <a href="/">Home</a>
+      <a href="/visualizations">Visualizations</a>
+      <a href="/about">About</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1>Wind <span>Category</span> Predictor</h1>
+    <p>Enter weather parameters to predict the wind category using a trained machine learning model.</p>
+  </div>
+
+  <div class="card">
+    <h2>📊 Enter Weather Data</h2>
+    {% if error %}
+    <div class="error">⚠️ {{ error }}</div>
+    {% endif %}
+    <form action="/predict" method="POST">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Temperature</label>
+          <input type="number" name="temperature" step="0.1" placeholder="e.g. 25.5" required />
+          <span class="hint">°C</span>
+        </div>
+        <div class="form-group">
+          <label>Humidity</label>
+          <input type="number" name="humidity" step="0.1" min="0" max="100" placeholder="e.g. 65" required />
+          <span class="hint">%  (0–100)</span>
+        </div>
+        <div class="form-group">
+          <label>Pressure</label>
+          <input type="number" name="pressure" step="0.1" placeholder="e.g. 1013" required />
+          <span class="hint">hPa</span>
+        </div>
+        <div class="form-group">
+          <label>Wind Speed</label>
+          <input type="number" name="wind_speed" step="0.1" min="0" placeholder="e.g. 15.3" required />
+          <span class="hint">km/h</span>
+        </div>
+        <div class="form-group full">
+          <label>Wind Direction</label>
+          <input type="number" name="wind_direction" step="1" min="0" max="360" placeholder="e.g. 270" required />
+          <span class="hint">Degrees (0–360°, where 0/360=N, 90=E, 180=S, 270=W)</span>
+        </div>
+      </div>
+      <button type="submit" class="btn">🔍 Predict Wind Category</button>
+    </form>
+  </div>
+
+  <div class="info-strip">
+    <div class="info-card"><div class="cat-icon">🌤️</div><div class="cat-name">Calm</div><div class="cat-speed">&lt; 5 km/h</div></div>
+    <div class="info-card"><div class="cat-icon">🍃</div><div class="cat-name">Light</div><div class="cat-speed">5–15 km/h</div></div>
+    <div class="info-card"><div class="cat-icon">🌬️</div><div class="cat-name">Moderate</div><div class="cat-speed">15–25 km/h</div></div>
+    <div class="info-card"><div class="cat-icon">💨</div><div class="cat-name">Strong</div><div class="cat-speed">25–40 km/h</div></div>
+    <div class="info-card"><div class="cat-icon">🌪️</div><div class="cat-name">Very Strong</div><div class="cat-speed">&gt; 40 km/h</div></div>
+  </div>
+</body>
+</html>
